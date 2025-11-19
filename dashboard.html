@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Detections Overview</title>
+    <!-- Dependencias -->
+    <link rel="stylesheet" href="./css/profile.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+
+        <!-- Sidebar (same as profile.html) -->
+        <aside>
+            <img src="./assets/img/log 1.png" alt="Logo" class="logo">
+            <nav>
+                <h3 href="./main.html">Home</h3>
+                <h3 href="./my_images.html">My Images</h3>
+                <h3 href="./images_upload.html" class="active">Upload</h3>
+                <h3 href="./map.html">Map</h3>
+                <h3 href="./dashboard.html">Dashboard</h3>
+                <h3 href="./profile.html">Profile</h3>
+            </nav>
+        </aside>
+        
+        <!-- Top Bar (same style as profile.html) -->
+        <header>
+            <h2>Detections Dashboard</h2>
+            <p>Overview of crop health detections, spread, and AI confidence</p>
+        </header>
+        
+        <main class="dashboard-container">
+
+            <!-- Detections History Table -->
+            <section class="card section-table">
+                <h3>History of Detections</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Disease</th>
+                            <th>Status</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-01-12</td>
+                            <td>Early Blight</td>
+                            <td>Disease Detected</td>
+                            <td>92%</td>
+                        </tr>
+                        <tr>
+                            <td>2025-01-10</td>
+                            <td>Healthy</td>
+                            <td>No Issues</td>
+                            <td>97%</td>
+                        </tr>
+                        <tr>
+                            <td>2025-01-08</td>
+                            <td>Leaf Spot</td>
+                            <td>Disease Detected</td>
+                            <td>88%</td>
+                        </tr>
+                    </div>
+                    </tbody>
+                </table>
+            </section>
+            <button class="info-btn" onclick="openModal()">More Information</button>
+            <div id="infoModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+
+                    <h2>Plant Information</h2>
+
+                    <label for="plantSelect">Select Plant:</label>
+                    <select id="plantSelect" onchange="showPlantInfo()">
+                        <option value="1">Plant 1</option>
+                        <option value="2">Plant 2</option>
+                        <option value="3">Plant 3</option>
+                    </select>
+
+                    <h3 style="margin-top:20px;">Details</h3>
+                    <div id="plantInfo"></div>
+                </div>
+            </div>
+            
+            <!-- Disease Spread Over Time -->
+            <section class="card">
+                <h3>Disease Spread Over Time</h3>
+                <div class="chart-wrapper">
+                    <canvas id="spreadChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>AI Confidence Levels</h3>
+                <div class="chart-wrapper">
+                    <canvas id="confidenceChart"></canvas>
+                </div>
+            </section>
+
+
+        </main>
+    </div>
+
+<script src="./js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Health & Disease - Profile</title>
+    <link rel="stylesheet" href="./css/profile.css">
+</head>
+<body>
+    <div class="layout">
+        <aside>
+            <img src="./assets/img/log 1.png" alt="Logo" class="logo">
+            <nav>
+                <a href="./Main.html" class="nav-link">Home</a>
+                <a href="./my_images.html" class="nav-link">My Images</a>
+                <a href="#" class="nav-link">Map</a>
+                <a href="#" class="nav-link">History</a>
+                <a href="./profile.html" class="nav-link active">Profile</a>
+            </nav>
+        </aside>
+
+        <header>
+            <div class="status-card">
+                <div class="status-left">
+                    <div class="status-icon healthy"></div>
+                    <div class="status-text">
+                        <h4>Day 10</h4>
+                        <p>Healthy</p>
+                    </div>
+                </div>
+
+                <div class="status-center">
+                    <h2>Day 10</h2>
+                    <p>10 - 09 - 2025</p>
+                </div>
+
+                <div class="status-right">
+                    <p><strong>Confianza:</strong> 97%</p>
+                    <p><strong>Ubicación:</strong> Lote 3</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h2>Perfil de Usuario</h2>
+                    <p>Gestiona tu información personal y preferencias</p>
+                </div>
+
+                <div class="profile-content">
+                    <!-- Sección de Foto de Perfil -->
+                    <div class="profile-picture-section">
+                        <div class="profile-picture-container">
+                            <div class="profile-picture">
+                                <img id="profile-image" src="" alt="Foto de perfil">
+                                <div class="profile-picture-placeholder">
+                                    <i class="camera-icon"></i>
+                                </div>
+                            </div>
+                            <input type="file" id="profile-photo-input" accept="image/*" class="file-input">
+                            <label for="profile-photo-input" class="change-photo-btn">Cambiar Foto</label>
+                        </div>
+                    </div>
+
+                    <form id="profile-form" class="profile-form">
+                        <!-- First Name Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Nombre y Apellido</h3>
+                            <div class="form-fields-group">
+                                <div class="form-field-single">
+                                    <label for="first-name">Nombre</label>
+                                    <input type="text" id="first-name" name="first-name" placeholder="Ingresa tu nombre" required>
+                                </div>
+                                <div class="form-field-single">
+                                    <label for="last-name">Apellido</label>
+                                    <input type="text" id="last-name" name="last-name" placeholder="Ingresa tu apellido" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="section-title">Correo y Contraseña</h3>
+                            <div class="form-fields-group">
+                                <div class="form-field-single">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                                </div>
+                                <div class="form-field-single">
+                                    <label for="password">Contraseña</label>
+                                    <div class="password-field">
+                                        <input type="password" id="password" name="password" placeholder="ejmplo:RH%$123" autocomplete="new-password">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Number Section -->
+                        <div class="form-section">
+                            <h3 class="section-title">Number</Section></h3>
+                            <div class="form-fields-group">
+                                <div class="form-field-single">
+                                    <label for="contact-number">Número de Contacto</label>
+                                    <input type="text" id="contact-number" name="contact-number" placeholder="Ej: +54 669836545" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Dirección</h3>
+                            <div class="form-field-single">
+                                <label for="address">Dirección</label>
+                                <input type="text" id="address" name="address" placeholder="Ingresa tu dirección" required>
+                            </div>
+                            <div class="form-field-single">
+                                <label for="state">Estado</label>
+                                <input type="text" id="state" name="state" placeholder="Ingresa tu estado" required>
+                            </div>
+                            <div class="form-field-single">
+                                <label for="city">Ciudad</label>
+                                <input type="text" id="city" name="city" placeholder="Ingresa tu ciudad" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-cancel">Cancel</button>
+                            <button type="submit" class="btn btn-save">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./js/profile.js"></script>
+</body>
+</html>

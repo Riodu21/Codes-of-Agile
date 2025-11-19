@@ -1,0 +1,250 @@
+/* MAIN CONTAINER */
+main.dashboard-container {
+    background: #f3f4f7;
+    padding: 30px 35px;
+    border-radius: 16px;
+    min-height: calc(100vh - 120px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+}
+
+/* CARD: ONE PER ROW, CENTERED */
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+    width: 90%;
+    max-width: 1100px;   /* ancho máximo para centrar bonitamente */
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+
+/* CARD TITLE */
+.card h3 {
+    margin-bottom: 18px;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #222;
+    border-left: 6px solid #4C8BF5;
+    padding-left: 12px;
+}
+
+/* Botón */
+.info-btn {
+    padding: 8px 14px;
+    background: #4C8BF5;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.info-btn:hover { background: #2f6ed1; }
+
+/* MODAL STYLES */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-content {
+    background: white;
+    color:black;
+    padding: 25px;
+    width: 450px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    font-size: 28px;
+    cursor: pointer;
+    align-self: flex-end;
+}
+
+.result-item {
+    padding: 10px;
+    border-left: 4px solid #4C8BF5;
+    margin-bottom: 12px;
+    background: #f8f9fc;
+    border-radius: 6px;
+}
+
+.result-date {
+    font-weight: bold;
+    color: #222;
+}
+
+.result-status {
+    color: #555;
+}
+
+.result-since {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.search-btn {
+    padding: 10px 16px;
+    background: #4C8BF5;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Colores según estado */
+/*Healthy, Warning, Danger*/
+.status-healthy {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.status-warning {
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+.status-danger {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Borde + fondo del card según severidad */
+.result-item.healthy {
+    border-left-color: #27ae60;
+    background: #ecf9f1;
+}
+
+.result-item.mild {
+    border-left-color: #f1c40f;
+    background: #fff9e6;
+}
+
+.result-item.warning {
+    border-left-color: #e67e22;
+    background: #fff3e6;
+}
+
+.result-item.danger {
+    border-left-color: #e74c3c;
+    background: #fdecea;
+}
+
+/* Texto coloreado */
+.status-healthy  { color: #27ae60; font-weight: bold; }
+.status-mild     { color: #f1c40f; font-weight: bold; }
+.status-warning  { color: #e67e22; font-weight: bold; }
+.status-danger   { color: #e74c3c; font-weight: bold; }
+
+
+
+/* TABLE */
+.section-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.section-table th {
+    color: black;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+}
+
+.section-table td {
+    color: black;
+    padding: 12px 6px;    
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.section-table th,
+.section-table td {
+    text-align: center;
+}
+
+
+/* Gráficas con tamaño fijo para NO deformarse */
+.chart-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.chart-wrapper canvas {
+    width: 700px !important;   /* tamaño Fijo */
+    height: 350px !important;  /* tamaño Fijo */
+    max-width: 700px !important;
+    max-height: 350px !important;
+
+    /* Evita cambios por el contenedor responsivo */
+    flex-shrink: 0;
+}
+
+
+/* HEADER STYLE IMPROVED */
+header {
+    background: #221f2f;
+    padding: 25px 40px;
+    color: white;
+    border-bottom: 4px solid #3a3847;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+header p {
+    opacity: 0.85;
+    font-size: 1rem;
+}
+
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+    
+    main.dashboard-container {
+        padding: 20px;
+        gap: 25px;
+    }
+
+    .card {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .card h3 {
+        font-size: 1.2rem;
+    }
+
+    canvas {
+        height: 280px !important;
+    }
+}
